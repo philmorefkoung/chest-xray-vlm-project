@@ -1,0 +1,246 @@
+{
+  "reviewed_utc": "2026-12-08T03:02:40.855803+00:00",
+  "status": "Passed for the included result assets",
+  "scope": "Three explicitly allowed aggregate CSV tables and one aggregate plot; no other source output copied.",
+  "boundary": {
+    "included": [
+      "whole-cohort metric summaries",
+      "aggregate per-label counts and scores",
+      "paired aggregate bootstrap comparisons",
+      "aggregate line plot"
+    ],
+    "excluded": [
+      "patient/study/image/DICOM identifiers",
+      "record-level predictions or logits",
+      "source radiographs and explanation overlays",
+      "reports and report text",
+      "dataset manifests and caches",
+      "model weights and checkpoints",
+      "credentials and account configuration",
+      "binary manuscripts and presentations containing radiographs"
+    ]
+  },
+  "files": [
+    {
+      "file": "results/metrics_summary.csv",
+      "rows": 112,
+      "columns": [
+        "method",
+        "fraction",
+        "dataset",
+        "split",
+        "images",
+        "studies",
+        "selected_epoch",
+        "results_file",
+        "macro_auroc",
+        "macro_auroc_low",
+        "macro_auroc_high",
+        "macro_auprc",
+        "macro_auprc_low",
+        "macro_auprc_high",
+        "supplemental_macro4_auroc",
+        "supplemental_macro4_auroc_low",
+        "supplemental_macro4_auroc_high",
+        "supplemental_macro4_auprc",
+        "supplemental_macro4_auprc_low",
+        "supplemental_macro4_auprc_high"
+      ],
+      "source": "full_results/analysis/metrics_summary.csv",
+      "source_sha256": "b7716451a832c9ac6fc2c229110ad59ed8020d58647485bf50b46726ce00d966",
+      "publication_sha256": "267245e875543dfcdba0c35fabc0c4441789e9b4fb3afc14334c75ef6c784773",
+      "transformation": "Only results_file strings changed from absolute machine paths to relative full_results/ provenance paths with forward slashes; every other cell and byte preserved.",
+      "sensitive_pattern_scan": {
+        "absolute_windows_path": false,
+        "home_directory": false,
+        "patient_token_or_path": false,
+        "uuid": false,
+        "aws_access_key": false,
+        "github_token": false,
+        "private_key": false
+      },
+      "aggregate_schema_review": "Passed; cohort-level counts and metrics, no record-level identifiers or predictions.",
+      "categorical_values": {
+        "method": [
+          "continued_probe",
+          "continued_zero_shot_primary",
+          "continued_zero_shot_wording_sensitivity",
+          "convnext_tiny",
+          "densenet121",
+          "original_probe",
+          "original_zero_shot_primary",
+          "original_zero_shot_wording_sensitivity",
+          "resnet50",
+          "swin_t",
+          "vit",
+          "vlm_lora"
+        ],
+        "dataset": [
+          "chexpert",
+          "mimic",
+          "vindr"
+        ],
+        "split": [
+          "test",
+          "validate"
+        ]
+      }
+    },
+    {
+      "file": "results/per_label_metrics_ci.csv",
+      "rows": 560,
+      "columns": [
+        "method",
+        "fraction",
+        "dataset",
+        "split",
+        "auroc",
+        "positives",
+        "negatives",
+        "prevalence",
+        "precision",
+        "recall",
+        "specificity",
+        "f1",
+        "brier",
+        "tp",
+        "fp",
+        "fn",
+        "tn",
+        "label",
+        "n",
+        "auprc",
+        "auroc_low",
+        "auroc_high",
+        "auroc_valid_replicates",
+        "auprc_low",
+        "auprc_high",
+        "auprc_valid_replicates"
+      ],
+      "source": "full_results/analysis/per_label_metrics_ci.csv",
+      "source_sha256": "accf35b457946909cf4e8d147e2fecdbebb0f88254adae15e49150b9982d7da9",
+      "publication_sha256": "accf35b457946909cf4e8d147e2fecdbebb0f88254adae15e49150b9982d7da9",
+      "transformation": "Byte-identical copy.",
+      "sensitive_pattern_scan": {
+        "absolute_windows_path": false,
+        "home_directory": false,
+        "patient_token_or_path": false,
+        "uuid": false,
+        "aws_access_key": false,
+        "github_token": false,
+        "private_key": false
+      },
+      "aggregate_schema_review": "Passed; cohort-level counts and metrics, no record-level identifiers or predictions.",
+      "categorical_values": {
+        "method": [
+          "continued_probe",
+          "continued_zero_shot_primary",
+          "continued_zero_shot_wording_sensitivity",
+          "convnext_tiny",
+          "densenet121",
+          "original_probe",
+          "original_zero_shot_primary",
+          "original_zero_shot_wording_sensitivity",
+          "resnet50",
+          "swin_t",
+          "vit",
+          "vlm_lora"
+        ],
+        "dataset": [
+          "chexpert",
+          "mimic",
+          "vindr"
+        ],
+        "label": [
+          "Atelectasis",
+          "Cardiomegaly",
+          "Consolidation",
+          "Edema",
+          "Pleural Effusion"
+        ],
+        "split": [
+          "test",
+          "validate"
+        ]
+      }
+    },
+    {
+      "file": "results/paired_principal_comparisons.csv",
+      "rows": 45,
+      "columns": [
+        "fraction",
+        "dataset",
+        "baseline",
+        "vlm",
+        "metric",
+        "delta_vlm_minus_baseline",
+        "low",
+        "high",
+        "valid_replicates",
+        "requested_replicates",
+        "selection",
+        "multiplicity"
+      ],
+      "source": "full_results/analysis/paired_principal_comparisons.csv",
+      "source_sha256": "92544007e06a312575d6facf301a5b452edf9d68f6c09803590583fba76c32b2",
+      "publication_sha256": "92544007e06a312575d6facf301a5b452edf9d68f6c09803590583fba76c32b2",
+      "transformation": "Byte-identical copy.",
+      "sensitive_pattern_scan": {
+        "absolute_windows_path": false,
+        "home_directory": false,
+        "patient_token_or_path": false,
+        "uuid": false,
+        "aws_access_key": false,
+        "github_token": false,
+        "private_key": false
+      },
+      "aggregate_schema_review": "Passed; cohort-level counts and metrics, no record-level identifiers or predictions.",
+      "categorical_values": {
+        "dataset": [
+          "chexpert",
+          "mimic",
+          "vindr"
+        ],
+        "baseline": [
+          "convnext_tiny",
+          "densenet121"
+        ],
+        "selection": [
+          "highest MIMIC validation five-label macro AUROC among five conventional models"
+        ],
+        "vlm": [
+          "continued_probe",
+          "original_probe",
+          "vlm_lora"
+        ],
+        "metric": [
+          "macro_auroc",
+          "supplemental_macro4_auroc"
+        ],
+        "multiplicity": [
+          "unadjusted exploratory intervals; one optimization seed"
+        ]
+      }
+    },
+    {
+      "file": "docs/figures/label_efficiency.png",
+      "source": "manuscript aggregate figure fig1_label_efficiency_revised.png",
+      "source_sha256": "5b5917fed5889a5253e92f76dbf691649232a57fe665715a74917fe2b13a5a4f",
+      "publication_sha256": "5b5917fed5889a5253e92f76dbf691649232a57fe665715a74917fe2b13a5a4f",
+      "transformation": "Byte-identical copy.",
+      "pixel_dimensions": [
+        2925,
+        1530
+      ],
+      "metadata": {
+        "Software": "Matplotlib version3.10.8, https://matplotlib.org/",
+        "dpi": [
+          450.0118,
+          450.0118
+        ]
+      },
+      "visual_review": "Passed: only aggregate curves, uncertainty bands, axis labels and legend; no radiographs or overlays.",
+      "data_source": "metrics_summary.csv test rows: five-label macro for MIMIC/CheXpert, four-label supplement for VinDr."
+    }
+  ]
+}
