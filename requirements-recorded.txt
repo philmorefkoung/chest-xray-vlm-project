@@ -1,0 +1,16 @@
+# Recorded working environment, Python 3.13.11 on Windows.
+# Install CUDA PyTorch from its official cu128 wheel index as appropriate.
+torch==2.10.0+cu128
+torchvision==0.25.0
+timm==1.0.27
+open_clip_torch==2.32.0
+transformers==4.57.6
+huggingface-hub==0.36.0
+tokenizers==0.22.2
+ftfy==6.3.1
+numpy==2.4.2
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.10.8
+pydicom==3.0.2
+pillow==12.1.1
