@@ -1,6 +1,6 @@
 # Experimental protocol and reproduction
 
-The published aggregate results come from the completed full-data run, not the earlier partial-data pilot. This document describes that run and the corresponding portable command-line entrypoints.
+The published aggregate results come from the completed full-data run, not the earlier partial-data pilot. This document describes that run and the corresponding portable command-line entrypoints. The BenchMD component was integrated afterward; the [integration record](BENCHMD_INTEGRATION.md) separates the original run's provenance from the updated code and its equivalence audit.
 
 ## Design and completed model matrix
 
@@ -28,7 +28,7 @@ This gives **25 fits**. There are also four zero-shot configurations: original/c
 
 ## Data and preprocessing
 
-See [Data access](DATA_ACCESS.md) for exact cohort sizes and required files. We reuse [BenchMD's](https://github.com/rajpurkarlab/BenchMD) five target definitions and U-zero convention through custom adapters in [`vlm_data.py`](../src/vlm_data.py). The adapters select columns by name, join images and labels by keys, and preserve official MIMIC patient splits. They do not import BenchMD or call its loaders, and BenchMD is not a runtime dependency. [Data/metric tests](../tests/test_data_metrics.py) cover named mappings, uncertainty handling, missing-label exclusions, and aligned study aggregation.
+See [Data access](DATA_ACCESS.md) for exact cohort sizes and required files. The completed run used the original custom harmonization function in [`vlm_data.py`](../src/vlm_data.py). In the current code, that function delegates to [`benchmd_harmonization.py`](../src/benchmd_harmonization.py), adapted from a pinned BenchMD revision. It reuses the upstream target dictionary, five-finding projection, and missing/uncertain-to-zero rule. The surrounding named joins, official MIMIC patient splits, exclusions, and image processing remain project code. No separate BenchMD package is required, and the full upstream dataset loaders are not executed. [Integration and provenance](BENCHMD_INTEGRATION.md) records the scope and separate equivalence check; [data/metric tests](../tests/test_data_metrics.py) cover the adapters' existing contract.
 
 All images use RGB conversion, bicubic shortest-edge resize to 224, and a 224-pixel center crop, without augmentation. Normalization follows the respective pretrained model. VinDr decoding handles DICOM rescale/window information and MONOCHROME1 inversion. The uint8 image cache records source identities, geometry, completion, and per-image checksums. Frozen-feature caches additionally identify the model, checkpoint, prompts, and preprocessing configuration.
 
@@ -93,6 +93,8 @@ python src/run_full_project.py --data-root /path/to/raw --download-dir work/down
 ```
 
 Completed stages with matching plan records and expected files are reused, while supported incomplete stages resume. Do not edit source, manifests, or training arguments inside an existing run; use new work/output directories for a changed protocol. Memory-mapped image and feature caches retain per-item progress so extraction need not restart from zero.
+
+In particular, the BenchMD update changes the source fingerprint. The runner refuses to resume a frozen pre-integration run with the updated source. Keep the original source receipts and outputs intact; a new training run should use fresh directories such as `work/full_project_benchmd` and `runs/full_results_benchmd`. The separate [equivalence audit](BENCHMD_INTEGRATION.md#reproduce-the-equivalence-audit) compares old and updated data preparation without retraining or bypassing that guard.
 
 For inspecting or rerunning one component, the main entrypoints are:
 
