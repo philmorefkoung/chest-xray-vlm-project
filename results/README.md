@@ -9,9 +9,12 @@ These tables describe the completed full-cohort coursework run. They contain coh
 | [paired_principal_comparisons.csv](paired_principal_comparisons.csv) | 45 | Paired bootstrap differences between each VLM-based classifier and the validation-selected conventional comparator |
 | [subgroup_ci.csv](subgroup_ci.csv) | 14 | Table 5 full-label subgroup AUROC/AP estimates, intervals, aggregate positive counts, and valid/invalid bootstrap counts |
 | [subgroup_ci_provenance.json](subgroup_ci_provenance.json) | — | Aggregate-only Table 5 source/copy hashes, bootstrap recipe, panel definitions, and publication audit |
+| [benchmd_equivalence_audit.json](benchmd_equivalence_audit.json) | — | Subsequent BenchMD integration audit: input equivalence, report-pair recomputation, preserved code, and unchanged result hashes |
 | [publication_audit.json](publication_audit.json) | — | Original three-table/one-figure package audit, retained unchanged; the subgroup addendum has separate provenance above |
 
 The original summary and per-label tables include both `validate` and `test` rows; filter `split == "test"` for final test results. Paired comparisons and `subgroup_ci.csv` contain test results only; the subgroup table has no separate `split` column. Rows are aggregate evaluation panels, not individual patients, studies, or images.
+
+The BenchMD integration audit is separate from the original experiments. It documents whether the later adapted harmonization component preserves the frozen inputs and downstream processing; it does not attribute the original training runs to that new component. See [integration scope and verification](../docs/BENCHMD_INTEGRATION.md).
 
 ## Evaluation definitions
 

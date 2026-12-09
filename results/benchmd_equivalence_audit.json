@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "integration_date": "2026-12-08",
+  "status": "passed",
+  "scope": "Subsequent integration of an adapted BenchMD label-harmonization component; not execution of the complete upstream loaders.",
+  "pre_integration_public_commit": "462d39624e06c602fb9e7ab48c2c19dc8863dd10",
+  "benchmd_upstream_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+  "historical_result_provenance": "The completed models used the original adapters. This later audit supports retaining their checkpoints and results for this behavior-preserving integration; it does not change the original run history.",
+  "full_cohort_equivalence": {
+    "schema_version": 1,
+    "status": "passed",
+    "stage": "finished",
+    "scope": "full raw-metadata cohort rebuild and frozen artifact linkage",
+    "labels": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Edema",
+      "Pleural Effusion"
+    ],
+    "checks": {
+      "label_order": true,
+      "out_of_scope_functions_unchanged": true,
+      "mimic_frozen_manifest_receipt": true,
+      "mimic_all_ordered_fields": true,
+      "mimic_source_metadata_sha256": true,
+      "mimic_all_audit_fields": true,
+      "chexpert_frozen_manifest_receipt": true,
+      "chexpert_all_ordered_fields": true,
+      "chexpert_source_metadata_sha256": true,
+      "chexpert_all_audit_fields": true,
+      "vindr_frozen_manifest_receipt": true,
+      "vindr_all_ordered_fields": true,
+      "vindr_source_metadata_sha256": true,
+      "vindr_all_audit_fields": true,
+      "combined_all_ordered_fields": true,
+      "nested_training_fractions": true,
+      "cache_all_source_fields": true,
+      "cache_source_sha256": true,
+      "cache_receipts_and_mapping": true,
+      "report_manifest_receipt": true,
+      "report_source_manifest_receipt": true,
+      "report_provenance_row_count": true,
+      "report_all_ordered_fields_and_members": true,
+      "report_archive_hashes_and_members": true
+    },
+    "cohorts": {
+      "mimic": {
+        "comparison": {
+          "equal": true,
+          "column_order_equal": true,
+          "row_count_equal": true,
+          "reference_rows": 243324,
+          "candidate_rows": 243324,
+          "field_mismatch_counts": {}
+        },
+        "counts": {
+          "images": 243324,
+          "patients": 63945,
+          "studies": 218131,
+          "positive_images": {
+            "Atelectasis": 48790,
+            "Cardiomegaly": 47673,
+            "Consolidation": 11525,
+            "Edema": 29331,
+            "Pleural Effusion": 57721
+          },
+          "by_split": {
+            "test": {
+              "images": 3403,
+              "patients": 289,
+              "studies": 3041,
+              "positive_images": {
+                "Atelectasis": 764,
+                "Cardiomegaly": 896,
+                "Consolidation": 211,
+                "Edema": 726,
+                "Pleural Effusion": 1095
+              }
+            },
+            "train": {
+              "images": 237962,
+              "patients": 63169,
+              "studies": 213357,
+              "positive_images": {
+                "Atelectasis": 47631,
+                "Cardiomegaly": 46375,
+                "Consolidation": 11231,
+                "Edema": 28341,
+                "Pleural Effusion": 56121
+              }
+            },
+            "validate": {
+              "images": 1959,
+              "patients": 487,
+              "studies": 1733,
+              "positive_images": {
+                "Atelectasis": 395,
+                "Cardiomegaly": 402,
+                "Consolidation": 83,
+                "Edema": 264,
+                "Pleural Effusion": 505
+              }
+            }
+          },
+          "views": {
+            "AP": 147169,
+            "PA": 96155
+          }
+        },
+        "source_metadata_sha256": {
+          "split": "515997bd6649045d7443d60c59a4ce9f6cca6c478871b8f2fb13454462bedb2f",
+          "metadata": "6a3748ce77724c0dfe7d2def8f47643e989e3bbf0795bc13b89c1578e1649d6b",
+          "labels": "8a827c9adfd17dc4c94b129b6a007e55d4f75af6e7686441eb386c5ff6d1ddde"
+        },
+        "frozen_manifest_sha256": "2e5e88c49934174f23d3b888bb80b38ff7c61e222720223f4bf8b4e03f59827b",
+        "regenerated_manifest_sha256": "2e5e88c49934174f23d3b888bb80b38ff7c61e222720223f4bf8b4e03f59827b"
+      },
+      "chexpert": {
+        "comparison": {
+          "equal": true,
+          "column_order_equal": true,
+          "row_count_equal": true,
+          "reference_rows": 518,
+          "candidate_rows": 518,
+          "field_mismatch_counts": {}
+        },
+        "counts": {
+          "images": 518,
+          "patients": 500,
+          "studies": 500,
+          "positive_images": {
+            "Atelectasis": 158,
+            "Cardiomegaly": 154,
+            "Consolidation": 29,
+            "Edema": 79,
+            "Pleural Effusion": 105
+          },
+          "by_split": {
+            "test": {
+              "images": 518,
+              "patients": 500,
+              "studies": 500,
+              "positive_images": {
+                "Atelectasis": 158,
+                "Cardiomegaly": 154,
+                "Consolidation": 29,
+                "Edema": 79,
+                "Pleural Effusion": 105
+              }
+            }
+          },
+          "views": {
+            "Frontal-unspecified": 518
+          }
+        },
+        "source_metadata_sha256": {
+          "groundtruth": "307325997d3260cf2a08b7d6314bb5707391fa255cf83cd9427f6d49b15867c0",
+          "index": "212cbbd7c02481d0de7da754650a50ccb81072bf58feeef8fcd820c324496ca4"
+        },
+        "frozen_manifest_sha256": "e8821f8dea0a3966ae78e3f1a6920d79d0d2921edb56962433b49262c7ae7839",
+        "regenerated_manifest_sha256": "e8821f8dea0a3966ae78e3f1a6920d79d0d2921edb56962433b49262c7ae7839"
+      },
+      "vindr": {
+        "comparison": {
+          "equal": true,
+          "column_order_equal": true,
+          "row_count_equal": true,
+          "reference_rows": 3000,
+          "candidate_rows": 3000,
+          "field_mismatch_counts": {}
+        },
+        "counts": {
+          "images": 3000,
+          "patients": 3000,
+          "studies": 3000,
+          "positive_images": {
+            "Atelectasis": 86,
+            "Cardiomegaly": 309,
+            "Consolidation": 96,
+            "Edema": 0,
+            "Pleural Effusion": 111
+          },
+          "by_split": {
+            "test": {
+              "images": 3000,
+              "patients": 3000,
+              "studies": 3000,
+              "positive_images": {
+                "Atelectasis": 86,
+                "Cardiomegaly": 309,
+                "Consolidation": 96,
+                "Edema": 0,
+                "Pleural Effusion": 111
+              }
+            }
+          },
+          "views": {
+            "PA": 3000
+          }
+        },
+        "source_metadata_sha256": "9874c665991c5098db571082f9d9d096fe80c40ac3c2b2007a76d8d226c87a02",
+        "frozen_manifest_sha256": "8753c58926772f329178d84e44324f277bbec2a80cfa7dd601b4b7c08677be95",
+        "regenerated_manifest_sha256": "8753c58926772f329178d84e44324f277bbec2a80cfa7dd601b4b7c08677be95"
+      }
+    },
+    "limitations": [
+      "No retraining or model inference was performed.",
+      "Image pixels were not decoded or fully rehashed. Cache receipts, bitmap/checksum tables, file size/mtime and row mapping were verified.",
+      "Report text and report deduplication were not recomputed. Archive bytes, member references and frozen provenance were verified."
+    ],
+    "code_sha256": {
+      "audit_benchmd_equivalence.py": "ede6945504f7eb376e8b347a0ca50d1f01e8c15cfc7e926fe1aaca2b51ddf9d2",
+      "benchmd_harmonization.py": "e5fd735c49ae3edb1aba8af9928a1b0a44bd00714a96b3b7bab31e49070609b5",
+      "vlm_data.py": "758a94b63ed474fb8b22ace9c9719b05dd5d288e9dcc16c856f06b8b179154d4",
+      "reference_vlm_data.py": "608f2e40b0a695c7a4442ea9037a6189bbca72011f6905cc76e0624dbbbebc7a"
+    },
+    "inputs_sha256": {
+      "frozen_data_audit": "b9e79ec9e2aba90c3f158f05e6c3bb25c9ed430f7767beb252c10c2f7cbe5481",
+      "frozen_combined_manifest": "2ca8c657ede6fc5406b6336e2f13b8f6971023d8db93cec646c63f218e312c35",
+      "cached_manifest": "523b7f6c0c5b22a67699f4b69e0949e919a4d89f0a6d017c923aabdc69dfb85b",
+      "report_manifest": "baeafb2938007cdc06f54d6baa6c621d479329771b11ae06da73096f16eacbde",
+      "report_provenance": "2961042de8b570576f0b23077e95e03a8a4d97b9180b444532acab7cb2fb2b03"
+    },
+    "unchanged_function_asts": {
+      "enumerate_images": true,
+      "cohort_counts": true,
+      "patient_overlap": true,
+      "make_mimic": true,
+      "canonical_chexpert_path": true,
+      "make_chexpert": true,
+      "make_vindr": true,
+      "read_vindr_demographics": true,
+      "load_rgb": true,
+      "training_patient_subset": true
+    },
+    "combined_comparison": {
+      "equal": true,
+      "column_order_equal": true,
+      "row_count_equal": true,
+      "reference_rows": 246842,
+      "candidate_rows": 246842,
+      "field_mismatch_counts": {}
+    },
+    "regenerated_combined_manifest_sha256": "2ca8c657ede6fc5406b6336e2f13b8f6971023d8db93cec646c63f218e312c35",
+    "nested_subsets": [
+      {
+        "fraction": 0.01,
+        "subset_seed": 42,
+        "equal": true,
+        "ordered_patients_equal": true,
+        "global_row_indices_equal": true,
+        "all_selected_fields_equal": true,
+        "nested": true,
+        "patients": 632,
+        "images": 2489,
+        "studies": 2254,
+        "selected_patient_ids_sha256": "e3f83e83f4b8197b1d2c3193cb0d053868d57d01df44adca9d92acd11387a2eb",
+        "global_row_indices_sha256": "24678d4248246575048cf3293adc5d4ba522a6062259a939428622129286793d"
+      },
+      {
+        "fraction": 0.1,
+        "subset_seed": 42,
+        "equal": true,
+        "ordered_patients_equal": true,
+        "global_row_indices_equal": true,
+        "all_selected_fields_equal": true,
+        "nested": true,
+        "patients": 6317,
+        "images": 24174,
+        "studies": 21759,
+        "selected_patient_ids_sha256": "bc2994b50507c2e3436cb8063f12f97fe7cb32c3bb34fd9ae0edc211ee3b4845",
+        "global_row_indices_sha256": "c98c9a853fa7e48a3a3bd21185b6df69daf28660678fcf323d54bf02cc640bf4"
+      },
+      {
+        "fraction": 1.0,
+        "subset_seed": 42,
+        "equal": true,
+        "ordered_patients_equal": true,
+        "global_row_indices_equal": true,
+        "all_selected_fields_equal": true,
+        "nested": true,
+        "patients": 63169,
+        "images": 237962,
+        "studies": 213357,
+        "selected_patient_ids_sha256": "505fd42454e38e9d9e11801ee68ced9d5c0625d5735b96b6e9386bc9cfb72369",
+        "global_row_indices_sha256": "12a1bd44b04174ec5ee8c40c2bfddee7ee3968abdbb5b6125fb3acf078e2873e"
+      }
+    ],
+    "cache_scientific_identity": {
+      "equal": true,
+      "column_order_equal": true,
+      "row_count_equal": true,
+      "reference_rows": 246842,
+      "candidate_rows": 246842,
+      "field_mismatch_counts": {},
+      "cache_index_order_equal": true,
+      "runtime_cache_path_excluded_from_scientific_identity": true
+    },
+    "cache_verification": {
+      "rows_verified": 246842,
+      "geometry_version": "rgb-shortest224-pil-bicubic-center224-v1",
+      "sources": [
+        {
+          "source_manifest_sha256": "2ca8c657ede6fc5406b6336e2f13b8f6971023d8db93cec646c63f218e312c35",
+          "cached_manifest_sha256": "523b7f6c0c5b22a67699f4b69e0949e919a4d89f0a6d017c923aabdc69dfb85b"
+        }
+      ],
+      "all_pixel_bytes_rehashed": false
+    },
+    "report_linkage": {
+      "equal": true,
+      "column_order_equal": true,
+      "row_count_equal": true,
+      "reference_rows": 239921,
+      "candidate_rows": 239921,
+      "field_mismatch_counts": {},
+      "canonical_members_equal": true,
+      "unique_studies": 215090,
+      "test_rows": 0
+    },
+    "report_archives": [
+      {
+        "sha256": "8c654ccfa6d94a45a234ab54cce4ae404b8d0597ad09ea7242a83df46575fbeb",
+        "expected_sha256": "8c654ccfa6d94a45a234ab54cce4ae404b8d0597ad09ea7242a83df46575fbeb",
+        "sha256_equal": true,
+        "size_bytes_equal": true,
+        "archive_member_count": 293234,
+        "member_count_equal": true,
+        "unique_requested_members": 215090,
+        "members_valid": true,
+        "equal": true,
+        "report_contents_read": false
+      }
+    ]
+  },
+  "independent_report_pair_recomputation": {
+    "status": "pass",
+    "purpose": "Post-run verification after BenchMD-derived harmonization integration",
+    "scope": "Report membership, normalized-text deduplication, official splits, and frozen-cache linkage recomputed from the original inputs; no model fitting or inference.",
+    "reference_config_sha256": "25143d3684903b4430c8a8bc133f7769f33debd64040781aacc91c2c27350916",
+    "original_config_unchanged": true,
+    "manifest_sha256": "baeafb2938007cdc06f54d6baa6c621d479329771b11ae06da73096f16eacbde",
+    "official_split_sha256": "515997bd6649045d7443d60c59a4ce9f6cca6c478871b8f2fb13454462bedb2f",
+    "paired_membership_sha256": "86277e0f2d1bbd4d3fcdd84bbad84180b1e352dd2eef5ec1c7a884c206147c19",
+    "candidate_image_rows": 239921,
+    "unique_studies_before_report_deduplication": 215090,
+    "pairs_after_study_and_report_deduplication": {
+      "train": 212878,
+      "validate": 1733
+    },
+    "patients_after_deduplication": {
+      "train": 62880,
+      "validate": 487
+    },
+    "same_patient_cross_split_overlap": 0,
+    "normalized_report_cross_split_overlap": 0,
+    "excluded_training_studies_with_validation_report_text": 27,
+    "archive_sha256": [
+      "8c654ccfa6d94a45a234ab54cce4ae404b8d0597ad09ea7242a83df46575fbeb"
+    ],
+    "publication_scope": "Aggregate counts and artifact hashes only; no patient identifiers, report text, or local paths."
+  },
+  "code_preservation": {
+    "status": "pass",
+    "source_comparison": "Normalized line-ending source text; every existing vlm_data function/class except harmonize_labels is unchanged.",
+    "unchanged_vlm_data_definitions_sha256": {
+      "sha256": "9a76ad6b11473cdf87c84b7e613f1a4b4a22c3dea6fa7ee11c213ca747c90b56",
+      "enumerate_images": "13a5fefb947472baf9e6e424548ba1d29c7be900f6c53a13db4c735473f94e4d",
+      "cohort_counts": "ad59e896ab9a07074595b38e75f1acdeaef5460afe0f652b392b6fd94cec3ff9",
+      "patient_overlap": "7fc4a30f87bc8f89b41316595c976a692447fd6508e9b9c1a2646388a9b272b9",
+      "make_mimic": "47cd8b8d5f9433c828bef8beefdf4cfbd7681a3b1469e8cdc916c86d03cc6c3a",
+      "canonical_chexpert_path": "092a99e2d596680645eed7fc97651f11db43f737f997641728604529b8f7dcd0",
+      "make_chexpert": "cf67dcd56dd14c985f450e82dbb316e8627ce900c2d631451b466c7f72b2c66f",
+      "make_vindr": "78fb54169f8465074efa210a243e003fcb51d0ada3f8c017aa1c93e38eda094d",
+      "read_vindr_demographics": "4c38418c92edf1a7e4134dbf2c0ae68087c20754ece57feb6447bc8e36b3eab1",
+      "load_rgb": "13994c11275c43dc592a087bad6880798ed5a452abb217d2e4e9ece5673ca290",
+      "CXRDataset": "4fe7bd980fdd14e229ed42858a2ba80570df131cb989a5ef2437a3a867448360",
+      "training_patient_subset": "0618a089fee6d212b64943333d415ec5d2991d78594ba586589df6d6ff834d8c",
+      "require_complete_cohort": "eae73e67038f5fa58efde780cd9a99758666472b2f8179058afe76f2e6446eeb",
+      "main": "5c621100c5463609dee4aa3bc414c628f17b18f92fe460edf64ac1cad503c247"
+    },
+    "unchanged_modules_sha256": {
+      "src/image_cache.py": "60b93e50c3c495a193509940b21582cd54ad32cbdee263fca228d38565890e8c",
+      "src/make_report_manifest.py": "eb4cb59dbb5f123100bfb9188115ea6f1d22ccae10392f9d6e06938e6b9bb4de",
+      "src/continue_pretrain.py": "0059a48c099ad9bb79ac6439f55d42854a4b8b125f88b6c33532d09527360a60",
+      "src/vlm_training.py": "ef62317bc13e37d8ec1a7afa23e7ebbf552a0dc484c096d05a8d397d75f5b93a",
+      "src/train_image_models.py": "0bb51c68b51f534893cd74d46ea8d5849e7d75479ed6c1b7be25fbda778f3084",
+      "src/run_experiments.py": "d554bb90f190e37d9d7c2767483f170b1dee964e398d11f9ef52ba19452b5e96",
+      "src/vlm_metrics.py": "3ab110f8caf2e2acc70d4a6e09940b3aa47cabc9fa22cc7762309c31f87e8a17",
+      "src/runtime.py": "850a1b765a7862576eb72b302dbdfbfe2ba052351fa2f654be579a2450916930"
+    },
+    "scope": "Code preservation relative to the pre-integration repository revision. Historical-run equivalence is independently checked against frozen manifests and protocol hashes.",
+    "reference_local_repository_commit": "17d1fae22cf6c090303f9bad0dbce3b4ce1390f6"
+  },
+  "tests": {
+    "full_suite_passed": 57,
+    "new_component_tests": 5,
+    "new_equivalence_audit_tests": 8
+  },
+  "unchanged_published_results_sha256": {
+    "results/metrics_summary.csv": "267245e875543dfcdba0c35fabc0c4441789e9b4fb3afc14334c75ef6c784773",
+    "results/per_label_metrics_ci.csv": "accf35b457946909cf4e8d147e2fecdbebb0f88254adae15e49150b9982d7da9",
+    "results/paired_principal_comparisons.csv": "92544007e06a312575d6facf301a5b452edf9d68f6c09803590583fba76c32b2",
+    "results/subgroup_ci.csv": "bf5512260b5c7dd6a65031a273a09b70d2809ce4dd12c7d48f63ed0472e69fa0",
+    "results/publication_audit.json": "8901c80fefd6f9d117c33fa9c3b38d5b1174155eb697fd72ee0be1c042b16ad7",
+    "results/subgroup_ci_provenance.json": "aa261ff27f3d5497426b1517b4bfd2260a759fde1939519814fcad7706e5d3d9"
+  },
+  "interpretation": "All checked scientific inputs match the frozen run. No model retraining, inference, checkpoint reselection, or metric recalculation was needed for this integration.",
+  "publication_scope": "Aggregate counts, hashes and verification outcomes only; original and regenerated manifests, report text, radiographs and individual predictions remain private."
+}
