@@ -28,7 +28,7 @@ This gives **25 fits**. There are also four zero-shot configurations: original/c
 
 ## Data and preprocessing
 
-See [Data access](DATA_ACCESS.md) for exact cohort sizes and required files. The adapters select target columns by name, join images and labels by their keys, and preserve official MIMIC partitions. BenchMD supplies target semantics and the U-zero convention; this is a custom audited implementation rather than an unmodified run of its dataset loaders.
+See [Data access](DATA_ACCESS.md) for exact cohort sizes and required files. We reuse [BenchMD's](https://github.com/rajpurkarlab/BenchMD) five target definitions and U-zero convention through custom adapters in [`vlm_data.py`](../src/vlm_data.py). The adapters select columns by name, join images and labels by keys, and preserve official MIMIC patient splits. They do not import BenchMD or call its loaders, and BenchMD is not a runtime dependency. [Data/metric tests](../tests/test_data_metrics.py) cover named mappings, uncertainty handling, missing-label exclusions, and aligned study aggregation.
 
 All images use RGB conversion, bicubic shortest-edge resize to 224, and a 224-pixel center crop, without augmentation. Normalization follows the respective pretrained model. VinDr decoding handles DICOM rescale/window information and MONOCHROME1 inversion. The uint8 image cache records source identities, geometry, completion, and per-image checksums. Frozen-feature caches additionally identify the model, checkpoint, prompts, and preprocessing configuration.
 
@@ -115,6 +115,20 @@ python src/run_experiments.py probe --manifest work/full_project/image_cache/cac
 For adapted features, use a separate feature-cache directory and pass `--checkpoint runs/full_results/contrastive_continuation/best.pt` to `extract`. Probe/evaluation stages read the verified cache provenance. Defer test evaluation until every planned model has been selected; the full orchestrator enforces this order.
 
 An explicitly requested partial-data pilot can use `--allow-partial` in supported individual CLIs and a separate output directory. It is not equivalent to this complete-cohort protocol and must not be presented as the published full run.
+
+## Reproduce Table 5 subgroup intervals
+
+After the full run has saved test predictions, run the CPU-only subgroup analysis:
+
+```bash
+python src/subgroup_bootstrap.py --manifest work/full_project/image_cache/cached_manifest.csv --results-root runs/full_results --output-dir runs/table5_subgroups --bootstrap 1000 --seed 42
+```
+
+The defaults are 1,000 bootstrap replicates and seed 42. [`subgroup_bootstrap.py`](../src/subgroup_bootstrap.py) reads the existing 100%-label DenseNet-121 and report-adapted-probe predictions and their source manifest. It performs no retraining or model inference and requires no GPU. It writes `subgroup_ci.csv` and `subgroup_ci.json`; the CSV contains the 14 model-by-stratum rows underlying manuscript Table 5, including AUROC, average precision, confidence intervals, and valid/invalid replicate counts. The published table is [`results/subgroup_ci.csv`](../results/subgroup_ci.csv).
+
+MIMIC uses five findings and patient-cluster resampling within AP-only and PA-only study strata (2,158 and 879 studies); four mixed AP/PA studies are excluded. VinDr uses the fixed four findings excluding edema and image-cluster resampling within recorded-sex F/M/O and age <60/≥60 strata. Missing demographics are excluded from the corresponding analysis; the recorded O category is retained without inferring its meaning.
+
+Table 5 reports a separate confidence interval for each model within each stratum. Identical resampled units are used for both models within a stratum; the JSON also reports `paired_model_deltas` for the adapted probe minus DenseNet-121. These are within-stratum model comparisons, not paired comparisons between AP and PA, age groups, or sex groups. In the completed run, both age ≥60 AUROC intervals used **952 valid replicates out of 1,000**; the 167-image stratum had only three consolidation-positive cases, and 48 resamples lacked a required class. These analyses are exploratory, post hoc, and unadjusted for multiple comparisons; subgroup differences do not establish a causal effect of view, age, sex, or hospital.
 
 ## Outputs and reproducibility limits
 
