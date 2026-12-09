@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "publication_scope": "Aggregate Table 5 subgroup result addendum to the initial public result package.",
+  "publication_reviewed_utc": "2026-12-09T02:54:57.351935+00:00",
+  "artifact": "subgroup_ci.csv",
+  "source_artifact_description": "Manuscript Table 5 aggregate subgroup confidence-interval CSV from the frozen full-run posthoc analysis.",
+  "source_sha256": "bf5512260b5c7dd6a65031a273a09b70d2809ce4dd12c7d48f63ed0472e69fa0",
+  "output_sha256": "bf5512260b5c7dd6a65031a273a09b70d2809ce4dd12c7d48f63ed0472e69fa0",
+  "copy_method": "Byte-identical copy; no cell values, columns, row order, quoting or line endings changed.",
+  "rows": 14,
+  "columns": [
+    "method",
+    "fraction",
+    "dataset",
+    "subgroup",
+    "studies_or_images",
+    "source_images",
+    "bootstrap_clusters",
+    "bootstrap_unit",
+    "macro_auroc",
+    "macro_average_precision",
+    "labels",
+    "positive_counts",
+    "macro_auroc_low",
+    "macro_auroc_high",
+    "macro_auroc_valid_replicates",
+    "macro_auroc_invalid_replicates",
+    "macro_average_precision_low",
+    "macro_average_precision_high",
+    "macro_average_precision_valid_replicates",
+    "macro_average_precision_invalid_replicates"
+  ],
+  "analysis": "Posthoc exploratory subgroup estimates for the 100%-label DenseNet-121 and report-adapted frozen linear probe.",
+  "test_cohorts": [
+    "mimic",
+    "vindr"
+  ],
+  "fraction": 1.0,
+  "methods": {
+    "densenet121": "DenseNet-121",
+    "continued_probe": "Report-adapted linear probe"
+  },
+  "metrics": [
+    "macro_auroc",
+    "macro_average_precision"
+  ],
+  "bootstrap": {
+    "requested_replicates": 1000,
+    "seed": 42,
+    "interval": "95% percentile bounds of defined bootstrap replicates",
+    "cluster_units": {
+      "mimic": "patient",
+      "vindr": "image; patient linkage unavailable"
+    },
+    "paired_draws": "The two models use the same resampled clusters within each subgroup.",
+    "undefined_replicates": "Macro AUROC requires every included label to have both classes; macro AP requires every included label to have positives. Undefined replicate values are excluded and counted.",
+    "training_seed_variation_included": false,
+    "multiplicity_adjusted": false
+  },
+  "macro_labels": {
+    "mimic": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Edema",
+      "Pleural Effusion"
+    ],
+    "vindr": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Pleural Effusion"
+    ]
+  },
+  "subgroup_definitions": {
+    "mimic": [
+      "view=AP: studies whose retained images are all AP",
+      "view=PA: studies whose retained images are all PA"
+    ],
+    "vindr": [
+      "sex=F",
+      "sex=M",
+      "sex=O: literal recorded code; meaning not reinterpreted",
+      "age<60: available usable age in years below 60",
+      "age>=60: available usable age in years at least 60"
+    ],
+    "excluded_from_projection_strata": "Four mixed AP/PA studies.",
+    "missing_demographics": "503 VinDr images lack recorded sex; usable age is available for 727 of 3000 images. Missing values are excluded from the corresponding subgroup analysis."
+  },
+  "replicate_counts_by_panel": [
+    {
+      "method": "densenet121",
+      "dataset": "mimic",
+      "subgroup": "view=AP",
+      "studies_or_images": 2158,
+      "bootstrap_clusters": 269,
+      "bootstrap_unit": "patient",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "mimic",
+      "subgroup": "view=AP",
+      "studies_or_images": 2158,
+      "bootstrap_clusters": 269,
+      "bootstrap_unit": "patient",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "mimic",
+      "subgroup": "view=PA",
+      "studies_or_images": 879,
+      "bootstrap_clusters": 202,
+      "bootstrap_unit": "patient",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "mimic",
+      "subgroup": "view=PA",
+      "studies_or_images": 879,
+      "bootstrap_clusters": 202,
+      "bootstrap_unit": "patient",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "vindr",
+      "subgroup": "sex=F",
+      "studies_or_images": 552,
+      "bootstrap_clusters": 552,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "vindr",
+      "subgroup": "sex=F",
+      "studies_or_images": 552,
+      "bootstrap_clusters": 552,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "vindr",
+      "subgroup": "sex=M",
+      "studies_or_images": 702,
+      "bootstrap_clusters": 702,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "vindr",
+      "subgroup": "sex=M",
+      "studies_or_images": 702,
+      "bootstrap_clusters": 702,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "vindr",
+      "subgroup": "sex=O",
+      "studies_or_images": 1243,
+      "bootstrap_clusters": 1243,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "vindr",
+      "subgroup": "sex=O",
+      "studies_or_images": 1243,
+      "bootstrap_clusters": 1243,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "vindr",
+      "subgroup": "age<60",
+      "studies_or_images": 560,
+      "bootstrap_clusters": 560,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "vindr",
+      "subgroup": "age<60",
+      "studies_or_images": 560,
+      "bootstrap_clusters": 560,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 1000,
+          "invalid": 0
+        },
+        "macro_average_precision": {
+          "valid": 1000,
+          "invalid": 0
+        }
+      }
+    },
+    {
+      "method": "densenet121",
+      "dataset": "vindr",
+      "subgroup": "age>=60",
+      "studies_or_images": 167,
+      "bootstrap_clusters": 167,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 952,
+          "invalid": 48
+        },
+        "macro_average_precision": {
+          "valid": 952,
+          "invalid": 48
+        }
+      }
+    },
+    {
+      "method": "continued_probe",
+      "dataset": "vindr",
+      "subgroup": "age>=60",
+      "studies_or_images": 167,
+      "bootstrap_clusters": 167,
+      "bootstrap_unit": "image",
+      "replicate_counts": {
+        "macro_auroc": {
+          "valid": 952,
+          "invalid": 48
+        },
+        "macro_average_precision": {
+          "valid": 952,
+          "invalid": 48
+        }
+      }
+    }
+  ],
+  "reproduction_script": "src/subgroup_bootstrap.py",
+  "publication_privacy_audit": {
+    "status": "passed",
+    "schema_allowlist_checked": true,
+    "sensitive_pattern_matches": {
+      "absolute_path": false,
+      "credential": false,
+      "patient_token_pattern": false,
+      "image_token_pattern": false
+    },
+    "contains_only_aggregate_rows": true,
+    "minimum_panel_studies_or_images": 167,
+    "positive_counts": "Semicolon-separated aggregate positive counts aligned with labels; no individual reference labels or identifiers.",
+    "private_original_json_published": false,
+    "excluded": "Record-level inputs, identifiers, paths to clinical data, original private provenance, images, reports and model weights."
+  },
+  "interpretation_limits": [
+    "Exploratory, unadjusted analysis; intervals represent evaluation-sample variability from one trained seed.",
+    "Comparisons across subgroups can reflect disease mix, projection, sparse positives and missing demographic data; they are not causal fairness estimates.",
+    "VinDr uses a four-finding supplemental macro excluding Edema; MIMIC uses the five-finding primary macro.",
+    "The older VinDr stratum has only three consolidation-positive images; 48 of 1000 macro replicates are undefined for each model."
+  ]
+}
