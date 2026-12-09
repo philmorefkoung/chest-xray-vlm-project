@@ -1,7 +1,8 @@
 """Audited five-finding CXR adapters for the course project.
 
-BenchMD supplies the target semantics and U-zero convention; these adapters
-correct its positional label mapping, split merging and image-order issues.
+The live harmonization path uses the vendored/adapted BenchMD component in
+benchmd_harmonization. These wrappers retain named joins, official splits,
+image alignment and preprocessing from the completed experiment implementation.
 No source dataset is changed. Manifests include only files present locally.
 """
 from __future__ import annotations
@@ -17,7 +18,9 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-LABELS = ["Atelectasis", "Cardiomegaly", "Consolidation", "Edema", "Pleural Effusion"]
+import benchmd_harmonization
+
+LABELS = benchmd_harmonization.LABELS
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 
 
@@ -46,21 +49,7 @@ def enumerate_images(root, suffixes=IMAGE_SUFFIXES):
 
 def harmonize_labels(frame, mapping=None):
     """Select columns by NAME. Missing entries/-1 become zero, not missing rows."""
-    mapping = mapping or {name: name for name in LABELS}
-    missing = [mapping[name] for name in LABELS if mapping[name] not in frame]
-    if missing:
-        raise ValueError(f"Required label columns absent: {missing}")
-    result = pd.DataFrame(index=frame.index)
-    policy_counts = {}
-    for name in LABELS:
-        values = pd.to_numeric(frame[mapping[name]], errors="raise")
-        invalid = values.notna() & ~values.isin([-1, 0, 1])
-        if invalid.any():
-            raise ValueError(f"Unexpected values in {name}: {int(invalid.sum())} entries")
-        policy_counts[name] = {"uncertain_to_zero": int(values.eq(-1).sum()),
-                               "unmentioned_to_zero": int(values.isna().sum())}
-        result[name] = values.eq(1).astype(np.int8)
-    return result, policy_counts
+    return benchmd_harmonization.harmonize_labels(frame, mapping)
 
 
 def cohort_counts(frame):
