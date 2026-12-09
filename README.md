@@ -21,7 +21,7 @@ VinDr has **zero edema-positive test examples**. Its five-finding macro AUROC is
 
 ![Label efficiency across the three test cohorts](docs/figures/label_efficiency.png)
 
-See [all aggregate metrics and confidence intervals](results/metrics_summary.csv), [paired comparisons](results/paired_principal_comparisons.csv), and [result definitions and provenance](results/README.md).
+See [all aggregate metrics and confidence intervals](results/metrics_summary.csv), [paired comparisons](results/paired_principal_comparisons.csv), [Table 5 subgroup intervals](results/subgroup_ci.csv), and [result definitions and provenance](results/README.md).
 
 ## What was implemented
 
@@ -34,6 +34,8 @@ See [all aggregate metrics and confidence intervals](results/metrics_summary.csv
 | Image–report continuation | Custom symmetric InfoNCE, learned temperature, and image/text LoRA: 1 fit |
 
 Original and report-adapted BiomedCLIP also receive zero-shot evaluation with two fixed positive/negative prompt wordings. “Frozen” describes the probe-training stage: the report-adapted encoder has already learned from MIMIC image–report pairs.
+
+**BenchMD requirement and implementation.** The project brief asks for BenchMD's harmonization infrastructure. We follow [BenchMD's](https://github.com/rajpurkarlab/BenchMD) five target definitions and U-zero convention through custom adapters in [`src/vlm_data.py`](src/vlm_data.py). They select label columns by name, join images and labels by keys, and retain official MIMIC patient splits. The code does not import BenchMD or invoke its loaders; BenchMD is not a runtime dependency. This substitutes custom adapters for the requested upstream infrastructure while preserving the intended common target definitions. [Data/metric tests](tests/test_data_metrics.py) exercise the named mappings, uncertainty handling, source-label exclusions, and study alignment; they do not establish equivalence to every upstream loader behavior.
 
 ## Reproduce the study
 
@@ -62,6 +64,8 @@ python src/run_full_project.py --data-root /path/to/raw --download-dir work/down
 
 Run the `run_full_project.py` command without `--plan-only` to execute the full pipeline. Replace `/path/to/raw` with your own directory; quote paths containing spaces. The runner verifies the cohort, builds caches, trains and selects checkpoints, then evaluates the fixed models. [Experiment details](docs/EXPERIMENTS.md) describe individual commands, resuming, metrics, and outputs.
 
+The [Table 5 reproduction command](docs/EXPERIMENTS.md#reproduce-table-5-subgroup-intervals) computes the exploratory subgroup intervals from saved predictions on CPU, without retraining or a GPU.
+
 ## Repository map
 
 - [`src/`](src/): data adapters, caching, training, evaluation, explanations, and orchestration.
@@ -74,4 +78,4 @@ Run the `run_full_project.py` command without `--plan-only` to execute the full 
 
 This is an exploratory, retrospective comparison with one training seed and fixed optimization budgets. Report adaptation uses the full training-report corpus even at 1% disease labels, and frozen probes and fully fine-tuned baselines have different capacity to adapt. The external datasets were also used in our earlier exploratory work. Bootstrap intervals measure evaluation-sample uncertainty, not training variability. Differences in reference standards, prevalence, projection, and case mix also affect cross-dataset comparisons.
 
-The project builds on [BiomedCLIP](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224), [OpenCLIP](https://github.com/mlfoundations/open_clip), [LoRA](https://arxiv.org/abs/2106.09685), and [BenchMD](https://github.com/rajpurkarlab/BenchMD). Dataset citations and access terms are linked in [Data access](docs/DATA_ACCESS.md). BenchMD informs the target definitions and uncertainty convention; this repository uses audited, named-column adapters that retain official splits and explicit image–label joins.
+The project builds on [BiomedCLIP](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224), [OpenCLIP](https://github.com/mlfoundations/open_clip), and [LoRA](https://arxiv.org/abs/2106.09685), with the BenchMD relationship described above. Dataset citations and access terms are linked in [Data access](docs/DATA_ACCESS.md).
