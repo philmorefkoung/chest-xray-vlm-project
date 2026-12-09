@@ -3,6 +3,7 @@
 *.md text eol=lf
 *.txt text eol=lf
 *.json text eol=lf
+LICENSE text eol=lf
 # Preserve exact audited CSV bytes and their recorded SHA-256 values.
 *.csv -text whitespace=cr-at-eol
 *.yml text eol=lf
