@@ -1,0 +1,31 @@
+{
+  "upstream_repository": "https://github.com/rajpurkarlab/BenchMD",
+  "upstream_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+  "upstream_file": "src/datasets/chest_xray/chexpert.py",
+  "upstream_git_blob": "e487033301a8ba7d8d53b0643207e3185ffac635",
+  "license": "MIT",
+  "files": {
+    "third_party/benchmd/upstream/chexpert.py": {
+      "sha256": "1a1e78190619064598dd31ac60c05822e73667b7396587ef7704fae0b4193e1b",
+      "bytes": 6086
+    },
+    "third_party/benchmd/LICENSE": {
+      "sha256": "468707ce0c37e0a2fe1529b75985ea74efe8cd0b51b487bc5286aa5274a2025e",
+      "bytes": 1068
+    }
+  },
+  "runtime_component": "src/benchmd_harmonization.py",
+  "reused_logic": [
+    "CHEXPERT_LABELS dictionary",
+    "CheXpert.CHEXPERT_LABELS_IDX five-target ordering",
+    "missing values mapped to zero",
+    "np.maximum(labels, 0) U-zero rule"
+  ],
+  "local_changes": [
+    "Extract harmonization from the upstream dataset class into a standalone runtime module.",
+    "Select source labels by name, support explicit aliases, and validate the label domain before applying U-zero.",
+    "Retain custom key-based joins, official patient splits, source-label exclusions, and image preprocessing."
+  ],
+  "scope": "Adapted label harmonization only; the full upstream dataset loaders are not executed.",
+  "historical_results": "This integration was added after the completed experiments; equivalence is audited separately."
+}
